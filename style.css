@@ -11,6 +11,8 @@ a{color:var(--glow)}
 .nav a:not(.brand){color:var(--dim);text-decoration:none;font-size:15px}
 .nav a:not(.brand):hover{color:var(--ink)}
 .pill{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--amber);padding:7px 10px;border-radius:99px}
+.nav a.pill,.nav a.pill:not(.brand):hover{color:var(--bg);font-size:12px;white-space:nowrap}
+@media (max-width:520px){.nav a.pill{display:none}}
 .hero{padding:72px 0 40px;text-align:center}
 .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
 .hero p.lede{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:640px;margin:0 auto 30px}
