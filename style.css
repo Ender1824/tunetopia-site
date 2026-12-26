@@ -26,6 +26,20 @@ a{color:var(--glow)}
 .readout{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--dim);font:14px ui-monospace,Menlo,monospace}
 .knob{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4b3a2a,#16100a);border:2px solid #7a5530;position:relative}
 .knob:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:14px;margin-left:-1px;background:var(--glow);border-radius:2px}
+.dial.live .glass{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dial.live:not(.by-pointer) .glass:has(input:focus-visible){outline:3px solid var(--glow);outline-offset:3px}
+.glass input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.dial.live .readout{min-height:54px}
+.dial.live .readout span{line-height:1.5;text-align:center}
+.readout b{display:block;font-size:15px;color:var(--ink)}
+@media (max-width:520px){.readout b{font-size:14px}}
+@media (max-width:360px){.dial.live{padding-left:20px;padding-right:20px}.dial.live .knob{width:36px;height:36px}.dial.live .knob:after{height:10px}.dial.live .readout span,.readout b{font-size:13px}}
+.on-air .readout b{color:var(--glow)}
+.dial.tuned .needle{animation:none;left:0}
+.dial.tuned .knob:last-child{transform:rotate(var(--turn))}
+.dial.glide .needle,.dial.glide .knob:last-child{transition:transform 180ms cubic-bezier(.23,1,.32,1)}
+.dial.on-air .needle{box-shadow:0 0 18px 2px #ff8a4a}
+@media (prefers-reduced-motion:reduce){.dial.glide .needle,.dial.glide .knob:last-child{transition:none}}
 .cta{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 .btn{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--amber);color:#1a120b;font-weight:700;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
